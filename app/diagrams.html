@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart & UML - SembakoBijak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diagrams-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .diagram-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .tabs-header {
+            display: flex;
+            background: #fafafa;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            background: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background-color: rgba(46, 125, 50, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: white;
+        }
+
+        .tabs-content {
+            padding: 30px;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .diagram-desc {
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: rgba(46, 125, 50, 0.05);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        .diagram-desc p {
+            margin: 0;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .mermaid-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px dashed var(--border);
+            overflow-x: auto;
+            min-height: 400px;
+        }
+
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-back-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Adjustments for Mermaid Forest Theme to look prettier */
+        .node rect, .node circle, .node polygon, .node path {
+            fill: #e8f5e9 !important;
+            stroke: var(--primary) !important;
+            stroke-width: 1.5px !important;
+        }
+        .edgePath .path {
+            stroke: var(--primary-dark) !important;
+            stroke-width: 1.5px !important;
+        }
+        .edgeLabel {
+            background-color: white !important;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .diagrams-container {
+                margin: 20px auto;
+            }
+            .tabs-content {
+                padding: 20px 15px;
+            }
+            .tab-btn {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+
+    <!-- Header / Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1 style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-shopping-basket" style="color: #ffca28;"></i>
+                    <span>SEMBAKOBIJAK DIAGRAMS</span>
+                </h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="login.html" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white;">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="diagrams-container">
+        <div class="diagram-card">
+            <!-- Tabs Menu -->
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(event, 'flowchart-tab')">
+                    <i class="fas fa-route"></i> Flowchart Sistem
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'usecase-tab')">
+                    <i class="fas fa-users-cog"></i> UML Use Case
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'class-tab')">
+                    <i class="fas fa-project-diagram"></i> UML Class Diagram
+                </button>
+            </div>
+
+            <!-- Tabs Content -->
+            <div class="tabs-content">
+                
+                <!-- Flowchart Tab -->
+                <div id="flowchart-tab" class="tab-pane active">
+                    <div class="diagram-desc">
+                        <p><strong>Alur Kerja Aplikasi (Flowchart):</strong> Diagram ini menjelaskan bagaimana pengguna menavigasi aplikasi dari halaman utama, melakukan login, berinteraksi dengan dashboard (menambah, mencari, membandingkan, mengekspor, menghapus data sembako), hingga keluar (logout) dari aplikasi.</p>
+                    </div>
+                    <div class="mermaid-wrapper">
+                        <pre class="mermaid">
+graph TD
+    Start([Mulai]) --> Welcome[Halaman Welcome index.html]
+    Welcome --> ClickLogin[Klik 'Masuk Sekarang']
+    ClickLogin --> LoginPage[Halaman Login login.html]
+    
+    LoginPage --> InputAuth[Input Email & Password]
+    InputAuth --> ClickSubmit[Klik Tombol 'Login' / Google Login]
+    ClickSubmit --> VerifyAuth{Kredensial Valid?}
+    
+    VerifyAuth -- Tidak --> ShowError[Tampilkan Notifikasi Error]
+    ShowError --> LoginPage
+    
+    VerifyAuth -- Ya --> SaveSession[Simpan Session ke sessionStorage]
+    SaveSession --> DashPage[Halaman Dashboard dashboard.html]
+    
+    DashPage --> ManageData{Pilih Aksi Dashboard}
+    
+    ManageData -->|Tambah Data Harga| AddForm[Input Nama, Pasar, Harga, Satuan]
+    AddForm --> SaveLocal[Simpan ke localStorage]
+    SaveLocal --> RefreshUI[Perbarui Tabel, Analisis & Statistik]
+    RefreshUI --> DashPage
+    
+    ManageData -->|Cari & Filter| InputSearch[Ketik Nama Produk / Pasar]
+    InputSearch --> RealtimeFilter[Filter Tabel Otomatis]
+    RealtimeFilter --> DashPage
+    
+    ManageData -->|Export ke CSV| GenCSV[Generate CSV dari Data]
+    GenCSV --> DownloadCSV[Unduh File CSV]
+    DownloadCSV --> DashPage
+    
+    ManageData -->|Hapus Data| ConfirmDelete{Konfirmasi Hapus?}
+    ConfirmDelete -- Ya --> DelStorage[Hapus Data dari localStorage]
+    DelStorage --> RefreshUI
+    ConfirmDelete -- Tidak --> DashPage
+    
+    ManageData -->|Logout| ConfirmLogout{Konfirmasi Logout?}
+    ConfirmLogout -- Ya --> ClearSession[Hapus Session & Redirect]
+    ClearSession --> Welcome
+    ConfirmLogout -- Tidak --> DashPage
+                        </pre>
+                    </div>
+                </div>
+
+                <!-- Use Case Tab -->
+                <div id="usecase-tab" class="tab-pane">
+                    <div class="diagram-desc">
+                        <p><strong>UML Use Case Diagram:</strong> Menunjukkan interaksi aktor (Pengguna/Pengelola) dengan berbagai kasus penggunaan (fungsionalitas utama) yang disediakan oleh Sistem Perbandingan Harga SembakoBijak.</p>
+                    </div>
+                    <div class="mermaid-wrapper">
+                        <pre class="mermaid">
+graph LR
+    subgraph Pengguna [Aktor: Pengelola Data]
+        User((User / Admin))
+    end
+
+    subgraph Sistem [Sistem Perbandingan Harga Sembako]
+        UC1(Login & Autentikasi)
+        UC2(Registrasi Akun Baru)
+        UC3(Tambah Data Harga Sembako)
+        UC4(Cari & Filter Sembako)
+        UC5(Lihat Analisis Perbandingan Harga)
+        UC6(Lihat Statistik Ringkasan)
+        UC7(Hapus Data Harga)
+        UC8(Export Data ke CSV)
+        UC9(Logout Sistem)
+    end
+
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+    User --> UC5
+    User --> UC6
+    User --> UC7
+    User --> UC8
+    User --> UC9
+                        </pre>
+                    </div>
+                </div>
+
+                <!-- Class Diagram Tab -->
+                <div id="class-tab" class="tab-pane">
+                    <div class="diagram-desc">
+                        <p><strong>UML Class Diagram:</strong> Memvisualisasikan arsitektur objek program dalam aplikasi. Menunjukkan entitas `User` dan `SembakoItem`, serta class pengendali penyimpanan `LocalStorageManager` dan antarmuka `DashboardController`.</p>
+                    </div>
+                    <div class="mermaid-wrapper">
+                        <pre class="mermaid">
+classDiagram
+    class User {
+        +String email
+        +String password
+        +boolean rememberMe
+        +login()
+        +signup()
+        +logout()
+    }
+    
+    class SembakoItem {
+        +int id
+        +String namaProduk
+        +String namaPasar
+        +double harga
+        +String satuan
+        +String tanggalInput
+    }
+    
+    class LocalStorageManager {
+        +List~SembakoItem~ getItems()
+        +saveItems(List~SembakoItem~ items)
+        +addItem(SembakoItem item)
+        +deleteItem(int id)
+        +clearAll()
+    }
+    
+    class DashboardController {
+        -List~SembakoItem~ currentItems
+        +renderTable(List~SembakoItem~ items)
+        +updateStats()
+        +updateComparison()
+        +handleSearch(String query)
+        +exportCSV()
+    }
+
+    DashboardController --> LocalStorageManager : Menggunakan
+    LocalStorageManager --> SembakoItem : Mengelola
+    User --> DashboardController : Mengakses
+                        </pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="btn-back-container">
+            <a href="login.html" class="btn btn-primary" style="color: white;">
+                <i class="fas fa-chevron-left"></i> Kembali ke Halaman Login
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 SembakoBijak. Dibuat untuk Kemudahan Berbelanja.</p>
+    </footer>
+
+    <!-- Mermaid.js for rendering diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'forest',
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+
+    <!-- Tabs Logic Script -->
+    <script>
+        function switchTab(event, tabId) {
+            // Remove active class from all tabs
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Hide all tab panes
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+
+            // Add active class to current button and show target pane
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

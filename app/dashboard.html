@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Perbandingan Harga Sembako</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>SEMBAKOBIJAK</h1>
+            </div>
+            <div class="navbar-menu">
+                <button class="btn btn-secondary" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <main class="dashboard-content">
+            <!-- Section Input Produk dan Pasar -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📝 Tambah Data Harga</h2>
+                </div>
+                <div class="section-body">
+                    <div class="input-group">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="namaProyek">Nama Produk</label>
+                                <input 
+                                    type="text" 
+                                    id="namaProyek" 
+                                    placeholder="Contoh: Beras 5kg, Minyak, Gula"
+                                >
+                            </div>
+                            <div class="form-col">
+                                <label for="namaParasar">Nama Pasar/Toko</label>
+                                <input 
+                                    type="text" 
+                                    id="namaParasar" 
+                                    placeholder="Contoh: Pasar Induk, Warung Pak Budi"
+                                >
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="harga">Harga (Rp)</label>
+                                <input 
+                                    type="number" 
+                                    id="harga" 
+                                    placeholder="Masukkan harga"
+                                    min="0"
+                                >
+                            </div>
+                            <div class="form-col">
+                                <label for="satuan">Satuan</label>
+                                <input 
+                                    type="text" 
+                                    id="satuan" 
+                                    placeholder="Contoh: kg, liter, buah"
+                                >
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="tambahData()">Tambah Data</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Filter dan Cari -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🔍 Pencarian & Filter</h2>
+                </div>
+                <div class="section-body">
+                    <div class="search-group">
+                        <input 
+                            type="text" 
+                            id="cariProduk" 
+                            placeholder="Cari nama produk..."
+                            onkeyup="filterData()"
+                        >
+                        <button class="btn btn-secondary" onclick="resetFilter()">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Tampilan Data -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>💰 Data Harga</h2>
+                </div>
+                <div class="section-body">
+                    <div id="dataContainer" class="data-container">
+                        <p class="empty-state">Belum ada data. Silakan tambahkan data harga terlebih dahulu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Perbandingan -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📊 Analisis Perbandingan</h2>
+                </div>
+                <div class="section-body">
+                    <div id="analisisContainer" class="analisis-container">
+                        <p class="empty-state">Tambahkan minimal 2 data untuk melihat perbandingan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Statistik -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📈 Statistik</h2>
+                </div>
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Total Produk Unik</div>
+                            <div class="stat-value" id="totalProduk">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Total Pasar</div>
+                            <div class="stat-value" id="totalParasar">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Total Data Harga</div>
+                            <div class="stat-value" id="totalData">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Rata-rata Harga</div>
+                            <div class="stat-value" id="rataHarga">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Aksi -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>⚙️ Pengaturan</h2>
+                </div>
+                <div class="section-body">
+                    <div class="action-buttons">
+                        <button class="btn btn-info" onclick="exportData()">📥 Export ke CSV</button>
+                        <button class="btn btn-danger" onclick="hapusSemua()">🗑️ Hapus Semua Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistem Perbandingan Harga Sembako | Data tersimpan otomatis di perangkat Anda</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
